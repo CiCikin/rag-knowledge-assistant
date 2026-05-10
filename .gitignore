@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+
+.venv/
+venv/
+.env
+
+chroma_db/
+chat_history/
+md5.text
+
+*.log
+streamlit_*.out.log
+streamlit_*.err.log
+streamlit_*.job.log
+
+.streamlit/secrets.toml
