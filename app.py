@@ -93,7 +93,7 @@ with st.sidebar:
 
 
 tab_chat, tab_ingest, tab_manage, tab_about = st.tabs(
-    ["智能问答", "知识入库", "知识库管理", "项目说明"]
+    ["智能问答", "知识入库", "知识库管理", "关于项目"]
 )
 
 
@@ -219,9 +219,9 @@ with tab_manage:
 
 
 with tab_about:
-    st.subheader("项目说明")
+    st.subheader("关于项目")
     st.write(
-        "这是一个面向企业知识库和智能客服场景的 RAG 应用 Demo。"
+        "这是一个基于本地知识库的 RAG 问答应用。"
         "系统先将 TXT 或网页资料入库，再根据用户问题检索相关片段，最后调用大模型生成回答。"
     )
 
@@ -240,12 +240,13 @@ TXT / 网页 URL
         language="text",
     )
 
-    st.write("适合在简历中突出：")
+    st.write("主要功能：")
     st.markdown(
         """
-- 完整实现 RAG 知识库问答链路，包括资料采集、文本切分、向量化、向量检索和大模型生成。
-- 支持网页 URL 资料入库，并保留 source、url、title 等元数据用于来源追踪。
-- 使用 Streamlit 构建可交互页面，支持问答、入库、知识库预览和检索参数配置。
-- 增加可选访问密码，便于公网部署时控制访问和 Token 消耗。
+- 支持 TXT 文件和网页 URL 两类知识来源。
+- 支持 MD5 去重、文本切分、向量化和 ChromaDB 本地持久化。
+- 支持基于 top_k 的向量检索，并在回答后展示命中的参考片段。
+- 支持查看已入库资料来源、知识片段和 metadata。
+- 支持可选访问密码，便于部署时控制访问和模型调用成本。
         """.strip()
     )

@@ -1,6 +1,6 @@
 # 基于网页资料的 RAG 知识库问答系统
 
-这是一个面向 AI 应用开发实习展示的 RAG 项目。系统支持将 TXT 文件和网页 URL 作为知识来源，经过文本清洗、MD5 去重、递归切分、Embedding 向量化后写入 ChromaDB；用户提问时，系统会先检索相关知识片段，再调用通义千问生成回答。
+这是一个基于 LangChain、ChromaDB、DashScope 和 Streamlit 实现的 RAG 知识库问答项目。系统支持将 TXT 文件和网页 URL 作为知识来源，经过文本清洗、MD5 去重、递归切分、Embedding 向量化后写入 ChromaDB；用户提问时，系统会先检索相关知识片段，再调用通义千问生成回答。
 
 ## 功能特点
 
@@ -35,7 +35,7 @@ TXT / 网页 URL
 先进入项目目录：
 
 ```powershell
-cd "E:\CODE\AI大模型RAG与智能体开发\DAY05 RAG项目"
+cd rag-knowledge-assistant
 ```
 
 设置 DashScope API Key：
@@ -57,16 +57,14 @@ $env:RAG_APP_PASSWORD="你的访问密码"
 streamlit run app.py
 ```
 
-## 简历写法参考
+## 模块说明
 
-项目名称：基于 LangChain + ChromaDB + 通义千问的网页知识库 RAG 问答系统
-
-项目描述：
-
-- 实现支持 TXT 与网页 URL 的知识库构建流程，完成网页内容抓取、文本清洗、MD5 去重、递归文本切分、Embedding 向量化和 ChromaDB 本地持久化。
-- 基于 LangChain 构建 RAG 问答链路，将用户问题转为向量后检索相关知识片段，并结合 Prompt 模板调用通义千问生成回答。
-- 设计 Streamlit 可视化页面，支持智能问答、网页资料入库、知识库预览、检索参数配置和参考来源展示。
-- 增加访问密码和异常提示，降低公开部署时的 Token 滥用风险，提升项目工程可用性。
+- `app.py`：统一的 Streamlit 页面入口，包含问答、入库、知识库管理和项目说明。
+- `knowledge_base.py`：知识库入库服务，负责文本去重、切分、网页抓取和向量写入。
+- `vector_stores.py`：ChromaDB 向量库封装，提供检索器、相似度检索和来源统计。
+- `rag.py`：RAG 问答链路，负责检索参考资料、拼接 Prompt 并调用聊天模型。
+- `file_history_store.py`：基于本地文件保存对话历史。
+- `config_data.py`：模型名称、向量库目录、切分参数和检索参数配置。
 
 ## 注意事项
 
